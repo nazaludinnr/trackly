@@ -23,7 +23,7 @@ class Issues extends Model
     // Relasi balik ke Project
     public function project()
     {
-        return $this->belongsTo(Projects::class);
+        return $this->belongsTo(Projects::class, 'project_id');
     }
 
     // Relasi ke Engineer (User)

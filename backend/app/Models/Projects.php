@@ -27,6 +27,6 @@ class Projects extends Model
     // Relasi ke Issues
     public function issues()
     {
-        return $this->hasMany(Issues::class);
+        return $this->hasMany(Issues::class, 'project_id');
     }
 }

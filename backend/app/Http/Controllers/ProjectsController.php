@@ -13,7 +13,7 @@ class ProjectsController extends Controller
      */
     public function index()
     {
-        //
+        return Projects::with(['manager', 'issues.assignee'])->latest()->get();
     }
 
     /**
@@ -29,7 +29,12 @@ class ProjectsController extends Controller
      */
     public function store(StoreProjectsRequest $request)
     {
-        //
+        $project = Projects::create($request->validated());
+
+        return response()->json([
+            'message' => 'Project created successfully',
+            'data'    => $project
+        ], 201);
     }
 
     /**
