@@ -13,7 +13,7 @@ class IssuesController extends Controller
      */
     public function index()
     {
-        //
+        return Issues::with(['project', 'assignee'])->latest()->get();
     }
 
     /**
@@ -29,15 +29,20 @@ class IssuesController extends Controller
      */
     public function store(StoreIssuesRequest $request)
     {
-        //
+        $issue = Issues::create($request->validated());
+
+        return response()->json([
+            'message' => 'Issue assigned successfully',
+            'data'    => $issue->load(['project', 'assignee'])
+        ], 201);
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(Issues $issues)
+    public function show(Issues $issue)
     {
-        //
+        return $issue->load(['project', 'assignee']);
     }
 
     /**
@@ -51,16 +56,22 @@ class IssuesController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateIssuesRequest $request, Issues $issues)
+    public function update(UpdateIssuesRequest $request, Issues $issue)
     {
-        //
+        $issue->update($request->validated());
+
+        return response()->json([
+            'message' => 'Issue updated successfully',
+            'data'    => $issue->load('assignee')
+        ]);
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Issues $issues)
+    public function destroy(Issues $issue)
     {
-        //
+        $issue->delete();
+        return response()->json(['message' => 'Issue deleted successfully']);
     }
 }

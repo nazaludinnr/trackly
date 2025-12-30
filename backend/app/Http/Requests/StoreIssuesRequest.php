@@ -11,7 +11,7 @@ class StoreIssuesRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -22,7 +22,10 @@ class StoreIssuesRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'status' => 'required|in:open,in progress,done',
+            'working_hours' => 'required|numeric|min:0',
+            'assignee_id' => 'required|exists:users,id',
+            'priority' => 'required|integer|between:1,5',
         ];
     }
 }
