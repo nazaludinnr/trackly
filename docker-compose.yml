@@ -1,0 +1,63 @@
+services:
+  # Database (PostgreSQL 15)
+  db:
+    image: postgres:15-alpine
+    container_name: trackly-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: trackly_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5432:5432"
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    networks:
+      - trackly-network
+
+  # Backend (Laravel 12)
+  backend:
+    build:
+      context: ./backend
+    container_name: trackly-backend
+    restart: unless-stopped
+    command: php artisan serve --host=0.0.0.0 --port=8000
+    volumes:
+      - ./backend:/var/www
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+    environment:
+      DB_CONNECTION: pgsql
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_DATABASE: trackly_db
+      DB_USERNAME: postgres
+      DB_PASSWORD: password
+    networks:
+      - trackly-network
+
+  # Frontend (Next.js)
+  frontend:
+    build:
+      context: ./frontend
+    container_name: trackly-frontend
+    restart: unless-stopped
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    networks:
+      - trackly-network
+
+volumes:
+  dbdata:
+    driver: local
+
+networks:
+  trackly-network:
+    driver: bridge

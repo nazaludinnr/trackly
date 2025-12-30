@@ -1,0 +1,24 @@
+# Dependency directories
+/vendor
+/node_modules
+
+# Laravel files
+.env
+.env.backup
+/storage/*.key
+/storage/framework/cache/data/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+/storage/logs/*.log
+
+# Docker/System files
+.git
+.gitignore
+.dockerignore
+Dockerfile
+docker-compose.yml
+.phpunit.result.cache
+
+# Mac/Windows files
+.DS_Store
+Thumbs.db

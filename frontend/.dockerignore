@@ -1,0 +1,25 @@
+# Dependency directories
+node_modules
+.next
+out
+build
+
+# Environment files
+.env
+.env.local
+.env.production
+.env.development
+
+# Debug logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# System files
+.git
+.gitignore
+.dockerignore
+Dockerfile
+.DS_Store
+Thumbs.db
