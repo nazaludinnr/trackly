@@ -11,7 +11,7 @@ class UpdateProjectsRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -22,7 +22,9 @@ class UpdateProjectsRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'name'       => 'sometimes|required|string|max:255',
+            'status'     => 'sometimes|required|in:not started,in progress,finished',
+            'end_date'   => 'sometimes|required|date',
         ];
     }
 }

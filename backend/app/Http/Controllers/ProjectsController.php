@@ -33,16 +33,16 @@ class ProjectsController extends Controller
 
         return response()->json([
             'message' => 'Project created successfully',
-            'data'    => $project
+            'data'    => $project->load('manager')
         ], 201);
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(Projects $projects)
+    public function show(Projects $project)
     {
-        //
+        return $project->load(['manager', 'issues.assignee']);
     }
 
     /**
@@ -56,16 +56,25 @@ class ProjectsController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateProjectsRequest $request, Projects $projects)
+    public function update(UpdateProjectsRequest $request, Projects $project)
     {
-        //
+        $project->update($request->validated());
+
+        return response()->json([
+            'message' => 'Project updated successfully',
+            'data'    => $project->load('manager')
+        ]);
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Projects $projects)
+    public function destroy(Projects $project)
     {
-        //
+        $project->delete();
+
+        return response()->json([
+            'message' => 'Project deleted successfully'
+        ], 200);
     }
 }

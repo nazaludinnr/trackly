@@ -8,8 +8,8 @@ Route::get('/', function () {
     return ['Laravel' => app()->version()];
 });
 
-Route::apiResource('projects', ProjectsController::class);
-Route::apiResource('issues', IssuesController::class);
+Route::apiResource('projects', ProjectsController::class)->except('edit', 'create');
+Route::apiResource('issues', IssuesController::class)->except('edit', 'create');
 
 Route::patch('issues/{issue}/status', [IssuesController::class, 'updateStatus']);
 
