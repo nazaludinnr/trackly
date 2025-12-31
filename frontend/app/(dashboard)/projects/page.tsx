@@ -2,54 +2,42 @@
 
 import { useEffect, useState } from 'react';
 import axiosClient from '@/lib/axios';
-import { useAuth } from '@/hooks/auth';
-import Sidebar from '@/components/Sidebar';
 import ProjectCard from '@/components/ProjectCard';
 
 import {
-    Plus,
-    Search,
-    MoreVertical,
     Loader2,
-    Calendar,
-    User,
-    ArrowRight,
     FolderKanban
 } from 'lucide-react';
+import { LoadingState, ErrorState } from '@/components/common/StateDisplay';
 
 export default function ProjectsPage() {
-    const { logout } = useAuth();
-    const [projects, setProjects] = useState([]);
+    const [projects, setProjects] = useState<any[]>([]); // Gunakan type any[] atau interface
     const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(null);
-
-    const fetchProjects = async () => {
-        try {
-            setLoading(true);
-            const response = await axiosClient.get('/projects');
-            setProjects(Array.isArray(response.data) ? response.data : response.data.data);
-        } catch (err) {
-            console.error("Gagal mengambil data proyek:", err);
-            setError("Gagal memuat data proyek dari API.");
-        } finally {
-            setLoading(false);
-        }
-    };
+    const [error, setError] = useState<string | null>(null);
 
     useEffect(() => {
+        const fetchProjects = async () => {
+            try {
+                setLoading(true);
+                const response = await axiosClient.get('/projects');
+
+                const data = Array.isArray(response.data) ? response.data : response.data.data;
+                setProjects(data || []);
+            } catch (err) {
+                setError("Failed to fetch projects!");
+            } finally {
+                setLoading(false);
+            }
+        };
+
         fetchProjects();
     }, []);
 
-    // Fungsi helper warna status
-    const getStatusColor = (status: string) => {
-        switch (status?.toLowerCase()) {
-            case 'finished': return 'bg-green-100 text-green-700 border-green-200';
-            case 'in progress': return 'bg-blue-100 text-blue-700 border-blue-200';
-            case 'not started': return 'bg-slate-100 text-slate-700 border-slate-200';
-            default: return 'bg-amber-100 text-amber-700 border-amber-200';
-        }
-    };
-
+    if (loading) return <LoadingState message="Loading projects..." />;
+    if (error) return <ErrorState message={error} />;
+    if (projects.length === 0) {
+        return <ErrorState message="Projects not found!" />;
+    }
     return (
         <div className="max-w-6xl mx-auto space-y-8">
             {/* Header */}
@@ -71,10 +59,7 @@ export default function ProjectsPage() {
             )}
 
             {loading ? (
-                <div className="flex flex-col items-center justify-center py-32 space-y-4">
-                    <Loader2 className="animate-spin text-blue-600" size={48} />
-                    <p className="text-slate-500 font-bold tracking-wide text-sm">Menyinkronkan Data...</p>
-                </div>
+                <LoadingState message="Syncing projects..." />
             ) : (
 
                 <div className="flex flex-wrap gap-6">
@@ -91,7 +76,7 @@ export default function ProjectsPage() {
                         <div className="w-full py-20 text-center bg-white rounded-3xl border-2 border-dashed border-slate-200">
                             <FolderKanban size={48} className="mx-auto text-slate-300 mb-4" />
                             <p className="text-slate-500 font-bold">
-                                Belum ada proyek terdaftar.
+                                Project not found!
                             </p>
                         </div>
                     )}

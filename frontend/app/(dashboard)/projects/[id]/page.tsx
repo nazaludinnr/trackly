@@ -3,10 +3,13 @@
 import { useState, useEffect } from 'react';
 import { useParams } from 'next/navigation';
 import axiosClient from '@/lib/axios';
-import Sidebar from '@/components/Sidebar';
 import IssueCard from '@/components/IssueCard';
 import ProjectReport from '@/components/ProjectReport';
-import { Loader2, AlertCircle, Plus } from 'lucide-react';
+import { LoadingState, ErrorState } from '@/components/common/StateDisplay';
+
+import {
+    Plus
+} from 'lucide-react';
 
 export default function ProjectDetailPage() {
     const params = useParams();
@@ -28,7 +31,7 @@ export default function ProjectDetailPage() {
                 setIssues(data?.issues || []);
             } catch (err: any) {
                 console.error(err);
-                setError("Project tidak ditemukan.");
+                setError("Data not found!");
             } finally {
                 setLoading(false);
             }
@@ -37,28 +40,9 @@ export default function ProjectDetailPage() {
         if (params.id) fetchProjectData();
     }, [params.id]);
 
-    if (loading) {
-        return (
-            <div className="flex h-screen items-center justify-center bg-slate-50 font-sans">
-                <div className="text-center">
-                    <Loader2 className="animate-spin text-blue-600 mx-auto mb-4" size={40} />
-                    <p className="text-slate-500 font-bold">Memuat Detail Project...</p>
-                </div>
-            </div>
-        );
-    }
-
-    if (error) {
-        return (
-            <div className="flex h-screen items-center justify-center bg-slate-50 font-sans">
-                <div className="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 text-center">
-                    <AlertCircle className="text-red-500 mx-auto mb-4" size={48} />
-                    <h2 className="text-xl font-bold text-slate-900">Oops!</h2>
-                    <p className="text-slate-500 mt-2">{error}</p>
-                </div>
-            </div>
-        );
-    }
+    if (loading) return <LoadingState message="Loading project..." />;
+    if (error) return <ErrorState message={error} />;
+    if (!project) return <ErrorState message="Data not found!" />;
 
     return (
         <div className="max-w-6xl mx-auto space-y-6">
@@ -83,7 +67,6 @@ export default function ProjectDetailPage() {
                     </div>
                 </div>
 
-                {/* Navigasi Tab */}
                 <div className="flex space-x-8 mt-10 border-b border-slate-100">
                     <button
                         onClick={() => setActiveTab('issues')}
@@ -100,7 +83,7 @@ export default function ProjectDetailPage() {
                 </div>
             </div>
 
-            {/* Konten Dinamis */}
+            {/* Content */}
             <div className="mt-6">
                 {activeTab === 'issues' ? (
                     <div className="space-y-4">
@@ -119,7 +102,7 @@ export default function ProjectDetailPage() {
                                 ))
                             ) : (
                                 <div className="col-span-full bg-white p-12 text-center rounded-2xl border border-dashed border-slate-300">
-                                    <p className="text-slate-400 font-medium">Belum ada issue untuk proyek ini.</p>
+                                    <p className="text-slate-400 font-medium"> No issues found.</p>
                                 </div>
                             )}
                         </div>
