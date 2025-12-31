@@ -22,7 +22,7 @@ class DatabaseSeeder extends Seeder
 
         User::factory()->create([
             'name' => 'Test User Enginer',
-            'email' => 'engine@gmail.com',
+            'email' => 'engineer@gmail.com',
             'role' => 'engineer',
         ]);
         User::factory()->create([

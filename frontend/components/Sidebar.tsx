@@ -5,7 +5,6 @@ import { usePathname } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
 import {
     FolderKanban,
-    AlertCircle,
     LogOut,
 } from 'lucide-react';
 
@@ -15,7 +14,6 @@ export default function Sidebar() {
 
     const menuItems = [
         { name: 'Projects', href: '/projects', icon: <FolderKanban size={20} /> },
-        { name: 'Issues', href: '/issues', icon: <AlertCircle size={20} /> },
     ];
 
     return (
@@ -26,7 +24,7 @@ export default function Sidebar() {
 
             <nav className="flex-1 space-y-2 p-4">
                 {menuItems.map((item) => {
-                    const isActive = pathname === item.href;
+                    const isActive = pathname.startsWith(item.href);
                     return (
                         <Link
                             key={item.name}

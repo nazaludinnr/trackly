@@ -5,7 +5,7 @@ import { useAuth } from '@/context/AuthContext';
 import Link from 'next/link';
 
 export default function RegisterPage() {
-    const { register } = useAuth(); // Pastikan fungsi register ada di useAuth
+    const { register } = useAuth();
     const [name, setName] = useState('');
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
@@ -27,18 +27,18 @@ export default function RegisterPage() {
         <div className="flex min-h-screen items-center justify-center bg-gray-200 p-4 text-slate-900">
             <div className="w-full max-w-md space-y-6 rounded-xl bg-white p-8 shadow-2xl">
                 <div className="text-center">
-                    <h2 className="text-3xl font-extrabold text-black">Daftar Trackly</h2>
-                    <p className="mt-2 text-sm text-gray-600">Buat akun baru untuk memulai</p>
+                    <h2 className="text-3xl font-extrabold text-black">Sing Up Trackly</h2>
+                    <p className="mt-2 text-sm text-gray-600">Sing up to start</p>
                 </div>
 
                 <form className="mt-6 space-y-4" onSubmit={handleSubmit}>
                     <div className="space-y-3">
                         <div>
-                            <label className="block text-sm font-bold text-black mb-1">Nama Lengkap</label>
+                            <label className="block text-sm font-bold text-black mb-1">Name</label>
                             <input
                                 type="text"
                                 required
-                                placeholder="Masukkan nama Anda"
+                                placeholder="Your name"
                                 className="w-full rounded-lg border border-gray-300 p-3 text-black outline-none focus:ring-2 focus:ring-blue-500"
                                 onChange={e => setName(e.target.value)}
                             />
@@ -60,18 +60,18 @@ export default function RegisterPage() {
                             <input
                                 type="password"
                                 required
-                                placeholder="Minimal 8 karakter"
+                                placeholder="Minimum 8 characters"
                                 className="w-full rounded-lg border border-gray-300 p-3 text-black outline-none focus:ring-2 focus:ring-blue-500"
                                 onChange={e => setPassword(e.target.value)}
                             />
                         </div>
 
                         <div>
-                            <label className="block text-sm font-bold text-black mb-1">Konfirmasi Password</label>
+                            <label className="block text-sm font-bold text-black mb-1">Confirm Password</label>
                             <input
                                 type="password"
                                 required
-                                placeholder="Ulangi password"
+                                placeholder="Confirm your password"
                                 className="w-full rounded-lg border border-gray-300 p-3 text-black outline-none focus:ring-2 focus:ring-blue-500"
                                 onChange={e => setPasswordConfirmation(e.target.value)}
                             />
@@ -91,16 +91,16 @@ export default function RegisterPage() {
 
                     <button
                         type="submit"
-                        className="w-full rounded-lg bg-green-600 p-3 text-white font-bold shadow-lg hover:bg-green-700 transition-all active:scale-95"
+                        className="w-full rounded-lg bg-blue-600 p-3 text-white font-bold shadow-lg hover:bg-blue-700 transition-all active:scale-95"
                     >
-                        Daftar Sekarang
+                        Sing Up
                     </button>
                 </form>
 
                 <p className="text-center text-sm font-medium text-gray-700">
-                    Sudah punya akun?{' '}
+                    Already have an account?{' '}
                     <Link href="/login" className="text-blue-600 hover:underline font-bold">
-                        Login di sini
+                        Sign in here
                     </Link>
                 </p>
             </div>

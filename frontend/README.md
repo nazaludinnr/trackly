@@ -1,36 +1,66 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Trackly - Project & Issue Tracking Tool
 
-## Getting Started
+**Trackly** adalah aplikasi manajemen proyek dan pelacakan _issue_ sederhana yang dibangun menggunakan **Laravel 12 (API)** dan **Next.js**. Aplikasi ini dirancang untuk memisahkan hak akses antara **Manager** (pemilik proyek) dan **Engineer** (pelaksana tugas).
 
-First, run the development server:
+## Fitur Utama
+- **Role Management**: Pemisahan logika antara Manager dan Engineer.
+- **Project Tracking**: Filter data otomatis berdasarkan pemilik atau penugasan.
+- **Work Logging**: Engineer dapat mencatat jam kerja pada setiap _issue_.
+- **Secure API**: Menggunakan Laravel Sanctum untuk autentikasi.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+---
+## Persyaratan Sistem
+- Docker & Docker Compose
+- Git
+
+---
+
+## Instalasi & Persiapan
+Ikuti langkah-langkah berikut untuk menjalankan aplikasi di lingkungan lokal Anda:
+### 1. Clone Repositori
+
+```
+git clone https://github.com/username/trackly.git
+cd trackly
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Konfigurasi Environment
+Salin file `.env.example` menjadi `.env` di folder backend dan sesuaikan konfigurasi database PostgreSQL jika diperlukan.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 3. Menjalankan Docker
+Jalankan container untuk aplikasi dan database:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-## Learn More
+```
+docker-compose up -d --build
+```
 
-To learn more about Next.js, take a look at the following resources:
+### 4. Database Migration & Seeding
+Setelah container berjalan, lakukan migrasi database dan pengisian data awal (user & roles):
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+docker exec -it trackly-backend php artisan migrate --seed
+```
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Akun Uji Coba (Testing)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Anda dapat menguji aplikasi menggunakan kredensial berikut:
+
+|**Role**|**Email**|**Password**|
+|---|---|---|
+|**Manager**|`manager@gmail.com`|`password`|
+|**Engineer**|`engineer@gmail.com`|`password`|
+
+- **Manager**: Dapat  membuat issue, dan melihat semua data miliknya.
+- **Engineer**: Hanya dapat melihat proyek yang ditugaskan dan memperbarui status issue.
+
+---
+
+## Teknologi yang Digunakan
+
+- **Backend**: Laravel 12, PostgreSQL 15, Laravel Sanctum.
+- **Frontend**: Next.js, Tailwind CSS, Lucide React Icons.
+- **Deployment**: Docker & Docker Compose.

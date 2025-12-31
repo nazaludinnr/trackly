@@ -20,8 +20,8 @@ export default function LoginPage() {
         <div className="flex min-h-screen items-center justify-center bg-gray-200 p-4 text-slate-900">
             <div className="w-full max-w-md space-y-8 rounded-xl bg-white p-8 shadow-2xl">
                 <div className="text-center">
-                    <h2 className="text-3xl font-extrabold text-black">Login Trackly</h2>
-                    <p className="mt-2 text-sm text-gray-600">Silakan masuk ke akun Anda</p>
+                    <h2 className="text-3xl font-extrabold text-black">Sign in Trackly</h2>
+                    <p className="mt-2 text-sm text-gray-600">Please sign in to your account</p>
                 </div>
 
                 <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
@@ -32,7 +32,6 @@ export default function LoginPage() {
                                 type="email"
                                 required
                                 placeholder="name@company.com"
-                                // text-black memastikan apa yang diketik berwarna hitam pekat
                                 className="w-full rounded-lg border border-gray-300 p-3 text-black focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all"
                                 onChange={e => setEmail(e.target.value)}
                             />
@@ -49,7 +48,7 @@ export default function LoginPage() {
                         </div>
                     </div>
 
-                    {/* Menampilkan Error dari Laravel */}
+                    {/* Menampilkan Error*/}
                     {Object.keys(errors).length > 0 && (
                         <div className="rounded-md bg-red-50 p-3 ring-1 ring-red-200">
                             <div className="text-sm text-red-700">
@@ -69,9 +68,9 @@ export default function LoginPage() {
                 </form>
 
                 <p className="text-center text-sm font-medium text-gray-700">
-                    Belum punya akun?{' '}
+                    Don't have an account?{' '}
                     <Link href="/register" className="text-blue-600 hover:underline font-bold">
-                        Daftar sekarang
+                        Sing up here!
                     </Link>
                 </p>
             </div>
