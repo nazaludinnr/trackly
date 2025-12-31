@@ -20,7 +20,7 @@ Ikuti langkah-langkah berikut untuk menjalankan aplikasi di lingkungan lokal And
 ### 1. Clone Repositori
 
 ```
-git clone https://github.com/username/trackly.git
+git clone https://github.com/nazaludinnr/trackly
 cd trackly
 ```
 
