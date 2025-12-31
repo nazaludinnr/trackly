@@ -1,12 +1,13 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useParams } from 'next/navigation';
 import axiosClient from '@/lib/axios';
 import IssueCard from '@/components/IssueCard';
 import ProjectReport from '@/components/ProjectReport';
 import { LoadingState, ErrorState } from '@/components/common/StateDisplay';
 import { useAuth } from '@/context/AuthContext';
+import CreateIssueModal from '@/components/modals/CreateIssueModal';
 
 import {
     Plus
@@ -20,27 +21,29 @@ export default function ProjectDetailPage() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
     const { user } = useAuth();
+    const [isModalOpen, setIsModalOpen] = useState(false);
+
+
+    const fetchProjectData = useCallback(async () => {
+        if (!params.id) return;
+
+        try {
+            const response = await axiosClient.get(`/projects/${params.id}`);
+            const data = response.data.data || response.data;
+
+            setProject(data);
+            setIssues(data?.issues || []);
+        } catch (err: any) {
+            console.error(err);
+            setError("Failed to fetch data");
+        } finally {
+            setLoading(false);
+        }
+    }, [params.id]);
 
     useEffect(() => {
-        const fetchProjectData = async () => {
-            try {
-                setLoading(true);
-                const response = await axiosClient.get(`/projects/${params.id}`);
-                const data = response.data.data || response.data;
-
-                setProject(data);
-                // Pastikan data.issues ada, jika tidak set array kosong
-                setIssues(data?.issues || []);
-            } catch (err: any) {
-                console.error(err);
-                setError("Data not found!");
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        if (params.id) fetchProjectData();
-    }, [params.id]);
+        fetchProjectData();
+    }, [fetchProjectData]);
 
     if (loading) return <LoadingState message="Loading project..." />;
     if (error) return <ErrorState message={error} />;
@@ -92,13 +95,24 @@ export default function ProjectDetailPage() {
                         <div className="flex justify-between items-center">
                             <h2 className="text-xl font-bold text-slate-800">Project Issues ({issues.length})</h2>
                             {user?.role === 'manager' && (
-                                <button className="flex items-center space-x-2 bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-xl font-bold text-sm shadow-lg shadow-blue-500/20 transition-all">
+                                <button
+                                    onClick={() => setIsModalOpen(true)}
+                                    className="flex items-center space-x-2 bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-xl font-bold text-sm transition-all"
+                                >
                                     <Plus size={18} />
                                     <span>Create Issue</span>
                                 </button>
                             )}
                         </div>
-
+                        <CreateIssueModal
+                            isOpen={isModalOpen}
+                            onClose={() => setIsModalOpen(false)}
+                            projectId={params.id}
+                            onSuccess={() => {
+                                setIsModalOpen(false);
+                                fetchProjectData();
+                            }}
+                        />
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             {issues.length > 0 ? (
                                 issues.map((issue: any) => (

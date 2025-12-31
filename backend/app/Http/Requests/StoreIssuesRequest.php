@@ -22,10 +22,13 @@ class StoreIssuesRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'status' => 'required|in:open,in progress,done',
+            'title'         => 'required|string|max:255',
+            'project_id'    => 'required|exists:projects,id',
+            'status'        => 'required|in:open,in progress,done',
+            'type'          => 'required|in:bug,improvement',
             'working_hours' => 'required|numeric|min:0',
-            'assignee_id' => 'required|exists:users,id',
-            'priority' => 'required|integer|between:1,5',
+            'assignee_id'   => 'required|exists:users,id',
+            'priority'      => 'required|integer|between:1,5',
         ];
     }
 }
