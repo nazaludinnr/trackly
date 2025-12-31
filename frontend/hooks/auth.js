@@ -12,7 +12,7 @@ export const useAuth = () => {
         try {
             await csrf();
             await axiosClient.post('/login', { email, password });
-            router.push('/dashboard');
+            router.push('/projects');
         } catch (error) {
             if (error.response?.status === 422) {
                 setErrors(error.response.data.errors);
