@@ -22,10 +22,13 @@ class UpdateIssuesRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'status' => 'sometimes|required|in:open,in progress,done',
+            'title'         => 'sometimes|required|string|max:255',
+            'project_id'    => 'sometimes|required|exists:projects,id',
+            'status'        => 'sometimes|required|in:open,in progress,done',
+            'type'          => 'sometimes|required|in:bug,improvement',
             'working_hours' => 'sometimes|required|numeric|min:0',
-            'assignee_id' => 'sometimes|required|exists:users,id',
-            'priority' => 'sometimes|required|integer|between:1,5',
+            'assignee_id'   => 'sometimes|required|exists:users,id',
+            'priority'      => 'sometimes|required|integer|between:1,5',
         ];
     }
 }

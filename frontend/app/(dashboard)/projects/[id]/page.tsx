@@ -116,7 +116,7 @@ export default function ProjectDetailPage() {
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             {issues.length > 0 ? (
                                 issues.map((issue: any) => (
-                                    <IssueCard key={issue.id} issue={issue} />
+                                    <IssueCard key={issue.id} issue={issue} onRefresh={fetchProjectData} />
                                 ))
                             ) : (
                                 <div className="col-span-full bg-white p-12 text-center rounded-2xl border border-dashed border-slate-300">
