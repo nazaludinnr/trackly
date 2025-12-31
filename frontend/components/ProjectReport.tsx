@@ -2,7 +2,12 @@
 
 
 export default function ProjectReport({ issues }: { issues: any[] }) {
-    const totalHours = issues.reduce((acc, curr) => acc + (Number(curr.working_hours) || 0), 0);
+    const totalHours = Number(
+        issues
+            .reduce((acc, curr) => acc + (Number(curr.working_hours) || 0), 0)
+            .toFixed(2)
+    );
+
 
     return (
         <div className="space-y-6 animate-in fade-in duration-500">

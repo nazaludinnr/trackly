@@ -1,12 +1,12 @@
 'use client';
 
+import Link from 'next/link';
 import {
     MoreVertical,
     Calendar,
     User,
     ArrowRight,
 } from 'lucide-react';
-
 type Project = {
     id: number | string;
     name: string;
@@ -81,9 +81,11 @@ export default function ProjectCard({ project }: Props) {
             </div>
 
             {/* Action */}
-            <button className="mt-6 w-full py-3 bg-slate-50 text-slate-700 font-bold rounded-xl group-hover:bg-blue-600 group-hover:text-white transition-all text-sm">
-                Show Detail
-            </button>
+            <Link href={`/projects/${project.id}`} className="block w-full">
+                <button className="mt-6 w-full py-3 bg-slate-50 text-slate-700 font-bold rounded-xl group-hover:bg-blue-600 group-hover:text-white transition-all text-sm cursor-pointer">
+                    Show Detail
+                </button>
+            </Link>
         </div>
     );
 }
