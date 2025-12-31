@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\IssuesController;
 use App\Http\Controllers\ProjectsController;
+use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
