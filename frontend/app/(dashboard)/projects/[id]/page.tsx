@@ -6,6 +6,7 @@ import axiosClient from '@/lib/axios';
 import IssueCard from '@/components/IssueCard';
 import ProjectReport from '@/components/ProjectReport';
 import { LoadingState, ErrorState } from '@/components/common/StateDisplay';
+import { useAuth } from '@/context/AuthContext';
 
 import {
     Plus
@@ -18,6 +19,7 @@ export default function ProjectDetailPage() {
     const [issues, setIssues] = useState<any[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+    const { user } = useAuth();
 
     useEffect(() => {
         const fetchProjectData = async () => {
@@ -89,10 +91,12 @@ export default function ProjectDetailPage() {
                     <div className="space-y-4">
                         <div className="flex justify-between items-center">
                             <h2 className="text-xl font-bold text-slate-800">Project Issues ({issues.length})</h2>
-                            <button className="flex items-center space-x-2 bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-xl font-bold text-sm shadow-lg shadow-blue-500/20 transition-all">
-                                <Plus size={18} />
-                                <span>Create Issue</span>
-                            </button>
+                            {user?.role === 'manager' && (
+                                <button className="flex items-center space-x-2 bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-xl font-bold text-sm shadow-lg shadow-blue-500/20 transition-all">
+                                    <Plus size={18} />
+                                    <span>Create Issue</span>
+                                </button>
+                            )}
                         </div>
 
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

@@ -4,8 +4,8 @@ import { useEffect, useState } from 'react';
 import axiosClient from '@/lib/axios';
 import ProjectCard from '@/components/ProjectCard';
 
+
 import {
-    Loader2,
     FolderKanban
 } from 'lucide-react';
 import { LoadingState, ErrorState } from '@/components/common/StateDisplay';

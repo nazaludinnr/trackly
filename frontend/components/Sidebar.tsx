@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useAuth } from '@/hooks/auth';
+import { useAuth } from '@/context/AuthContext';
 import {
     FolderKanban,
     AlertCircle,
