@@ -93,13 +93,13 @@ export default function ProjectDetailPage() {
                                 onClick={() => setActiveTab('issues')}
                                 className={`pb-4 text-sm font-bold transition-all ${activeTab === 'issues' ? 'border-b-2 border-blue-600 text-blue-600' : 'text-slate-400'}`}
                             >
-                                Issues Management (B)
+                                Issues Management
                             </button>
                             <button
                                 onClick={() => setActiveTab('report')}
                                 className={`pb-4 text-sm font-bold transition-all ${activeTab === 'report' ? 'border-b-2 border-blue-600 text-blue-600' : 'text-slate-400'}`}
                             >
-                                Project Report (C)
+                                Project Report
                             </button>
                         </div>
                     </div>

@@ -1,10 +1,8 @@
 'use client';
 
-import { FileText, Users, Clock, CheckCircle2 } from 'lucide-react';
 
 export default function ProjectReport({ issues }: { issues: any[] }) {
-    // Kalkulasi Total Working Hours (C.2.3)
-    const totalHours = issues.reduce((acc, curr) => acc + (curr.working_hours || 0), 0);
+    const totalHours = issues.reduce((acc, curr) => acc + (Number(curr.working_hours) || 0), 0);
 
     return (
         <div className="space-y-6 animate-in fade-in duration-500">
@@ -26,7 +24,6 @@ export default function ProjectReport({ issues }: { issues: any[] }) {
                 </div>
             </div>
 
-            {/* Detailed Table Report (C.2) */}
             <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
                 <table className="w-full text-left border-collapse">
                     <thead>
@@ -40,7 +37,7 @@ export default function ProjectReport({ issues }: { issues: any[] }) {
                     <tbody className="divide-y divide-slate-50 text-black">
                         {issues.map((issue) => (
                             <tr key={issue.id} className="hover:bg-slate-50/50 transition-colors">
-                                <td className="px-6 py-4 font-bold text-slate-900">{issue.assignee}</td>
+                                <td className="px-6 py-4 font-bold text-slate-900">{issue.assignee.name}</td>
                                 <td className="px-6 py-4">
                                     <span className="text-xs font-medium text-slate-600 italic">{issue.type}</span>
                                 </td>
