@@ -49,6 +49,32 @@ export default function ProjectDetailPage() {
     if (error) return <ErrorState message={error} />;
     if (!project) return <ErrorState message="Data not found!" />;
 
+    const groupedIssues = {
+        open: issues
+            .filter((i) => i.status === 'open')
+            .sort((a, b) => {
+                if (b.priority !== a.priority) {
+                    return b.priority - a.priority;
+                }
+                return new Date(a.updated_at).getTime() - new Date(b.updated_at).getTime();
+            }),
+        'in progress': issues
+            .filter((i) => i.status === 'in progress')
+            .sort((a, b) => {
+                if (b.priority !== a.priority) {
+                    return b.priority - a.priority;
+                }
+                return new Date(a.updated_at).getTime() - new Date(b.updated_at).getTime();
+            }),
+        done: issues
+            .filter((i) => i.status === 'done')
+            .sort((a, b) => {
+                if (b.priority !== a.priority) {
+                    return b.priority - a.priority;
+                }
+                return new Date(a.updated_at).getTime() - new Date(b.updated_at).getTime();
+            }),
+    };
     return (
         <div className="max-w-6xl mx-auto space-y-6">
 
@@ -113,16 +139,35 @@ export default function ProjectDetailPage() {
                                 fetchProjectData();
                             }}
                         />
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            {issues.length > 0 ? (
-                                issues.map((issue: any) => (
-                                    <IssueCard key={issue.id} issue={issue} onRefresh={fetchProjectData} />
-                                ))
-                            ) : (
-                                <div className="col-span-full bg-white p-12 text-center rounded-2xl border border-dashed border-slate-300">
-                                    <p className="text-slate-400 font-medium"> No issues found.</p>
+                        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+                            {Object.entries(groupedIssues).map(([status, items]) => (
+                                <div key={status} className="flex flex-col space-y-4">
+                                    <div className="flex items-center justify-between px-2">
+                                        <h3 className="font-bold text-slate-700 uppercase text-xs tracking-widest">
+                                            {status} ({items.length})
+                                        </h3>
+                                        <div className={`h-1.5 w-1.5 rounded-full ${status === 'open' ? 'bg-slate-400' :
+                                            status === 'in progress' ? 'bg-blue-500' : 'bg-emerald-500'
+                                            }`} />
+                                    </div>
+
+                                    <div className="space-y-4 p-2 rounded-2xl bg-slate-50/50 min-h-[500px] border border-transparent">
+                                        {items.length > 0 ? (
+                                            items.map((issue: any) => (
+                                                <IssueCard
+                                                    key={issue.id}
+                                                    issue={issue}
+                                                    onRefresh={fetchProjectData}
+                                                />
+                                            ))
+                                        ) : (
+                                            <div className="flex flex-col items-center justify-center h-32 border-2 border-dashed border-slate-200 rounded-2xl">
+                                                <p className="text-[10px] font-bold text-slate-400 uppercase">No {status} issues</p>
+                                            </div>
+                                        )}
+                                    </div>
                                 </div>
-                            )}
+                            ))}
                         </div>
                     </div>
                 ) : (
