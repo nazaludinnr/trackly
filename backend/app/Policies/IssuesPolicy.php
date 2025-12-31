@@ -29,15 +29,20 @@ class IssuesPolicy
      */
     public function create(User $user): bool
     {
-        return false;
+        return $user->role === 'manager';
     }
 
     /**
      * Determine whether the user can update the model.
      */
-    public function update(User $user, Issues $issues): bool
+    public function update(User $user, Issues $issue): bool
     {
-        return false;
+        if ($user->role === 'manager') {
+            return true;
+        }
+
+        // Engineer hanya bisa update jika issue tersebut ditugaskan kepadanya 
+        return $user->role === 'engineer' && $issue->assignee_id === $user->id;
     }
 
     /**

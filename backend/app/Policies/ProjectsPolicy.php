@@ -19,9 +19,13 @@ class ProjectsPolicy
     /**
      * Determine whether the user can view the model.
      */
-    public function view(User $user, Projects $projects): bool
+    public function view(User $user, Projects $project): bool
     {
-        return false;
+        if ($user->role === 'manager') {
+            return true;
+        }
+
+        return $project->issues()->where('assignee_id', $user->id)->exists();
     }
 
     /**
@@ -29,7 +33,7 @@ class ProjectsPolicy
      */
     public function create(User $user): bool
     {
-        return false;
+        return $user->role === 'manager';
     }
 
     /**
@@ -37,7 +41,7 @@ class ProjectsPolicy
      */
     public function update(User $user, Projects $projects): bool
     {
-        return false;
+        return $user->role === 'manager';
     }
 
     /**

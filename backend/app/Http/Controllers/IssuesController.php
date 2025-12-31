@@ -5,15 +5,26 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreIssuesRequest;
 use App\Http\Requests\UpdateIssuesRequest;
 use App\Models\Issues;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 
 class IssuesController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        return Issues::with(['project', 'assignee'])->latest()->get();
+        $user = $request->user();
+
+        if ($user->role === 'manager') {
+            return Issues::with(['project', 'assignee'])->latest()->get();
+        }
+
+        return Issues::with(['project', 'assignee'])
+            ->where('assignee_id', $user->id)
+            ->latest()
+            ->get();
     }
 
     /**
@@ -29,6 +40,7 @@ class IssuesController extends Controller
      */
     public function store(StoreIssuesRequest $request)
     {
+        Gate::authorize('create', Issues::class);
         $issue = Issues::create($request->validated());
 
         return response()->json([
@@ -42,6 +54,7 @@ class IssuesController extends Controller
      */
     public function show(Issues $issue)
     {
+        Gate::authorize('view', $issue);
         return $issue->load(['project', 'assignee']);
     }
 
@@ -58,6 +71,7 @@ class IssuesController extends Controller
      */
     public function update(UpdateIssuesRequest $request, Issues $issue)
     {
+        Gate::authorize('update', $issue);
         $issue->update($request->validated());
 
         return response()->json([
@@ -71,6 +85,7 @@ class IssuesController extends Controller
      */
     public function destroy(Issues $issue)
     {
+        Gate::authorize('delete', $issue);
         $issue->delete();
         return response()->json(['message' => 'Issue deleted successfully']);
     }

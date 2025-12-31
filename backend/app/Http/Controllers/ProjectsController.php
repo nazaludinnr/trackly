@@ -5,17 +5,36 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreProjectsRequest;
 use App\Http\Requests\UpdateProjectsRequest;
 use App\Models\Projects;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 
 class ProjectsController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        return Projects::with(['manager', 'issues.assignee'])->latest()->get();
-    }
+        $user = $request->user();
 
+        if (!$user) {
+            return response()->json(['message' => 'Unauthenticated'], 401);
+        }
+
+        if ($user->role === 'manager') {
+            return Projects::with(['manager', 'issues.assignee'])
+                ->where('manager_id', $user->id)
+                ->latest()
+                ->get();
+        }
+
+        return Projects::with(['manager', 'issues.assignee'])
+            ->whereHas('issues', function ($query) use ($user) {
+                $query->where('assignee_id', $user->id);
+            })
+            ->latest()
+            ->get();
+    }
     /**
      * Show the form for creating a new resource.
      */
@@ -29,6 +48,7 @@ class ProjectsController extends Controller
      */
     public function store(StoreProjectsRequest $request)
     {
+        Gate::authorize('create', Projects::class);
         $project = Projects::create($request->validated());
 
         return response()->json([
@@ -42,6 +62,7 @@ class ProjectsController extends Controller
      */
     public function show(Projects $project)
     {
+        Gate::authorize('view', $project);
         return $project->load(['manager', 'issues.assignee']);
     }
 
@@ -58,6 +79,7 @@ class ProjectsController extends Controller
      */
     public function update(UpdateProjectsRequest $request, Projects $project)
     {
+        Gate::authorize('update', $project);
         $project->update($request->validated());
 
         return response()->json([
@@ -71,6 +93,7 @@ class ProjectsController extends Controller
      */
     public function destroy(Projects $project)
     {
+        Gate::authorize('delete', $project);
         $project->delete();
 
         return response()->json([
